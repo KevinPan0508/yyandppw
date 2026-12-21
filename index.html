@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- 防止搜尋引擎索引到私人照片 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Merry Christmas 給最特別的妳</title>
+  <!-- 載入圓潤可愛與文青感的 Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- 彩帶/雪花噴發特效套件 -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-night: #1a2433;
+      --paper-cream: #faf6f0;
+      --paper-shadow: #e6dfd5;
+      --xmas-red: #b83b3b;
+      --xmas-red-dark: #7a2323;
+      --xmas-gold: #d4af37;
+      --xmas-green: #2d4a3e;
+      --text-dark: #3a322c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background-color: var(--bg-night);
+      color: var(--paper-cream);
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+      position: relative;
+    }
+
+    /* 背景飄雪畫布（想讓雪花飄在書本上可改為 z-index: 90） */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 音樂開關 */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 100;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .music-btn.playing {
+      animation: spin 4s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* 場景容器 */
+    .scene {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* ==================== 第一幕：拆禮物 ==================== */
+    .gift-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+    .gift-box {
+      position: relative;
+      width: 150px;
+      height: 130px;
+      animation: wobble 2s ease-in-out infinite;
+    }
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 166px;
+      height: 36px;
+      background: var(--xmas-red);
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 2;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s;
+    }
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 100%;
+      background: var(--xmas-gold);
+    }
+    .gift-bow {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 36px;
+      line-height: 1;
+    }
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 150px;
+      height: 100px;
+      background: #9e2f2f;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+    }
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 100%;
+      background: var(--xmas-gold);
+    }
+    .gift-box.opened {
+      animation: none;
+    }
+    .gift-box.opened .gift-lid {
+      transform: translateY(-90px) rotate(-18deg);
+      opacity: 0;
+    }
+    .hint-text {
+      margin-top: 28px;
+      font-size: 16px;
+      letter-spacing: 2px;
+      color: #f3e9d2;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0deg); }
+      15% { transform: rotate(-4deg); }
+      30% { transform: rotate(4deg); }
+      45% { transform: rotate(-2deg); }
+      60% { transform: rotate(2deg); }
+      75% { transform: rotate(0deg); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* ==================== 第二幕：自動開門 + 穿門而入 ==================== */
+    #scene-door {
+      background: rgba(18, 25, 36, 0.94);
+      perspective: 1400px;
+      transition: opacity 1.1s ease, visibility 1.1s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #scene-door.entering {
+      transform: scale(2.5);
+      opacity: 0;
+    }
+    .door-frame {
+      position: relative;
+      width: 260px;
+      height: 400px;
+      border: 10px solid #5c3a21;
+      border-bottom: none;
+      border-radius: 130px 130px 0 0;
+      background: radial-gradient(circle, #fff9e6 0%, #f1cf8e 65%, #d6a452 100%);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: box-shadow 0.9s ease;
+    }
+    .door-frame.open {
+      box-shadow: 0 0 120px rgba(255, 236, 179, 0.95);
+    }
+    .door-light-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--xmas-green);
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 20px;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.95s ease, opacity 0.75s ease;
+    }
+    .door-frame.open .door-light-text {
+      transition: transform 1.6s ease, opacity 1.35s ease;
+    }
+    .door-panel {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, #2d4a3e, #1f352c);
+      border: 2px solid #45695a;
+      transition: transform 1.05s cubic-bezier(0.32, 0.72, 0, 1);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+    }
+    .door-left {
+      left: 0;
+      transform-origin: left center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+    .door-right {
+      right: 0;
+      transform-origin: right center;
+      justify-content: flex-start;
+      padding-left: 12px;
+    }
+    .door-knob {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--xmas-gold);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    }
+    .door-frame.open .door-left {
+      transform: rotateY(-112deg);
+    }
+    .door-frame.open .door-right {
+      transform: rotateY(112deg);
+    }
+
+    .door-flash {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255, 246, 214, 0.92) 0%, rgba(212, 175, 55, 0.35) 55%, transparent 100%);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+    }
+    .door-flash.active {
+      opacity: 1;
+    }
+
+    /* ==================== 第三幕：故事書 + 真實翻頁 + 合上書本 ==================== */
+    #scene-book {
+      padding: 16px;
+      justify-content: space-between;
+      transform: scale(0.92);
+    }
+    #scene-book:not(.hidden) {
+      transform: scale(1);
+    }
+    .book-stage {
+      width: 100%;
+      max-width: 400px;
+      height: calc(100dvh - 110px);
+      max-height: 700px;
+      perspective: 1800px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .book-container {
+      width: 100%;
+      height: 100%;
+      background: var(--paper-cream);
+      color: var(--text-dark);
+      border-radius: 6px 18px 18px 6px;
+      box-shadow:
+        -6px 0 0 #d6cbbd,
+        -10px 0 0 #8c2d2d,
+        0 15px 35px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
+    }
+    .book-container.is-closed {
+      transform: scale(0.86) rotate(-1.5deg);
+      box-shadow:
+        -10px 0 0 #5e1919,
+        0 25px 50px rgba(0,0,0,0.65),
+        0 0 40px rgba(212, 175, 55, 0.25);
+    }
+    /* 書脊陰影 */
+    .book-container::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 22px;
+      background: linear-gradient(to right, rgba(0,0,0,0.22), rgba(0,0,0,0.05) 60%, transparent);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    /* 合上時的燙金硬殼書封 */
+    .closed-cover {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      border-radius: 6px 18px 18px 6px;
+      background: linear-gradient(145deg, #992c2c 0%, #6d1c1c 100%);
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      box-shadow: inset 18px 0 28px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      color: #f3e4be;
+      transform-origin: left center;
+      transform: rotateY(-170deg);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.95s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.45s ease;
+    }
+    .closed-cover::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 4px 12px 12px 4px;
+      pointer-events: none;
+    }
+    .book-container.is-closed .closed-cover {
+      transform: rotateY(0deg);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .closed-cover-icon {
+      font-size: 46px;
+      margin-bottom: 14px;
+    }
+    .closed-cover-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 24px;
+      letter-spacing: 3px;
+      color: #f7df94;
+      margin-bottom: 10px;
+    }
+    .closed-cover-sub {
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(243, 228, 190, 0.85);
+      margin-bottom: 26px;
+    }
+    .reopen-btn {
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      color: #f7df94;
+      padding: 9px 22px;
+      border-radius: 22px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .pages-wrapper {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .page {
+      position: absolute;
+      inset: 0;
+      padding: 18px 16px 16px 22px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(90deg, #efe8dc 0%, var(--paper-cream) 8%, var(--paper-cream) 100%);
+    }
+    .page.active {
+      display: flex;
+    }
+
+    /* 翻頁中的動態書頁 */
+    .flip-leaf {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      pointer-events: none;
+      border-radius: 4px 16px 16px 4px;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0,0,0,0.26) 0%,
+          rgba(255,255,255,0.45) 14%,
+          var(--paper-cream) 36%,
+          #e3dacb 92%,
+          rgba(0,0,0,0.18) 100%
+        );
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      opacity: 0;
+    }
+    .flip-leaf.forward {
+      transform-origin: left center;
+      animation: flipForward 0.68s cubic-bezier(0.35, 0.04, 0.25, 1) forwards;
+    }
+    .flip-leaf.backward {
+      transform-origin: right center;
+      animation: flipBackward 0.68s cubic-bezier(0.35, 0.04, 0.25, 1) forwards;
+    }
+
+    @keyframes flipForward {
+      0% { opacity: 0.95; transform: rotateY(0deg) scaleX(1); }
+      45% { opacity: 1; transform: rotateY(-88deg) scaleX(0.92); }
+      100% { opacity: 0; transform: rotateY(-172deg) scaleX(0.82); }
+    }
+    @keyframes flipBackward {
+      0% { opacity: 0.95; transform: rotateY(0deg) scaleX(1); }
+      45% { opacity: 1; transform: rotateY(88deg) scaleX(0.92); }
+      100% { opacity: 0; transform: rotateY(172deg) scaleX(0.82); }
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .page-date {
+      font-size: 12px;
+      color: var(--xmas-red);
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+    .page-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 20px;
+      color: var(--xmas-green);
+      margin-top: 4px;
+    }
+
+    .photo-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 6px 0 10px;
+    }
+    .photo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 8px 8px 22px 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      border-radius: 3px;
+      transition: transform 0.3s ease;
+      cursor: zoom-in;
+    }
+    .polaroid.tilt-left { transform: rotate(-2deg); }
+    .polaroid.tilt-right { transform: rotate(2deg); }
+    .polaroid:active { transform: scale(1.02) rotate(0deg); }
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      background: #eee;
+    }
+    .polaroid-caption {
+      font-size: 11px;
+      color: #665c53;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .story-text {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-dark);
+      text-align: justify;
+      margin-top: 4px;
+    }
+
+    .cover-page {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .cover-badge {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+    .cover-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 28px;
+      color: var(--xmas-red);
+      margin-bottom: 12px;
+    }
+    .cover-subtitle {
+      font-size: 14px;
+      color: #665c53;
+      line-height: 1.8;
+    }
+
+    .close-book-btn {
+      margin-top: 26px;
+      background: var(--xmas-red);
+      color: #fff;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 24px;
+      font-size: 15px;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 16px rgba(184, 59, 59, 0.35);
+      cursor: pointer;
+    }
+    .close-book-btn:active {
+      transform: scale(0.96);
+    }
+
+    .book-controls {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 4px 4px;
+      transition: opacity 0.4s ease;
+    }
+    .book-controls.hidden-ctrl {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .nav-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .page-indicator {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #f3e9d2;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 6px;
+      border: 6px solid #fff;
+    }
+    .lightbox p {
+      color: #fff;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow-canvas"></canvas>
+  <div class="door-flash" id="door-flash"></div>
+
+  <audio id="bgm" loop preload="metadata"></audio>
+  <button class="music-btn" id="music-toggle" title="切換音樂">♪</button>
+
+  <!-- ==================== 第一幕：拆禮物 ==================== -->
+  <section class="scene" id="scene-gift">
+    <div class="gift-wrapper" id="gift-trigger">
+      <div class="gift-box" id="gift-box">
+        <div class="gift-bow">🎀</div>
+        <div class="gift-lid"></div>
+        <div class="gift-body"></div>
+      </div>
+      <p class="hint-text">點擊拆開你的聖誕禮物 ✨</p>
+    </div>
+  </section>
+
+  <!-- ==================== 第二幕：自動開門進場 ==================== -->
+  <section class="scene hidden" id="scene-door">
+    <div class="door-frame" id="door-frame" style="cursor: pointer;">
+      <div class="door-light-text">
+        這是我們的<br>第一個聖誕節
+      </div>
+      <div class="door-panel door-left">
+        <div class="door-knob"></div>
+      </div>
+      <div class="door-panel door-right">
+        <div class="door-knob"></div>
+      </div>
+    </div>
+    <p class="hint-text"> 推開這扇門 ✨</p>
+  </section>
+
+  <!-- ==================== 第三幕：故事書（共 6 頁） ==================== -->
+  <section class="scene hidden" id="scene-book">
+    <div class="book-stage">
+      <div class="book-container" id="book-swipe-area">
+        <!-- 合上後的燙金書封 -->
+        <div class="closed-cover">
+          <div class="closed-cover-icon">🎄</div>
+          <div class="closed-cover-title">The End</div>
+          <p class="closed-cover-sub">
+            2026 Merry Christmas<br>
+            很開心我們一起寫下這些回憶<br>
+          </p>
+          <button class="reopen-btn" onclick="reopenBook()">↺ 回去重看</button>
+        </div>
+
+        <div class="pages-wrapper">
+          <div class="flip-leaf" id="flip-leaf"></div>
+
+          <!-- 第 1 頁：封面 -->
+          <div class="page cover-page active" data-music="music/page1.mp3">
+            <div class="cover-badge">🎄</div>
+            <h1 class="cover-title">Merry Christmas</h1>
+            <p class="cover-subtitle">
+              我把我們的回憶裝進這本小書裡<br>
+              往左滑，或是點下方按鈕翻頁吧 ❤️
+            </p>
+          </div>
+
+          <!-- 第 2 頁：3 張照片 -->
+          <div class="page" data-music="music/page2.mp3">
+            <div class="page-header">
+              <div class="page-date">CHAPTER 01</div>
+              <h2 class="page-title">一起走過的小日子</h2>
+            </div>
+            <div class="photo-grid">
+              <div class="polaroid tilt-left" onclick="openLightbox(this)">
+                <img src="photos/01.jpg" alt="回憶照片1">
+                <div class="polaroid-caption">故事大概是從這附近開始的</div>
+              </div>
+              <div class="photo-row">
+                <div class="polaroid tilt-right" onclick="openLightbox(this)">
+                  <img src="photos/02.jpg" alt="回憶照片2">
+                  <div class="polaroid-caption">還記不記得二分搜尋法, 忘記的話回去重學</div>
+                </div>
+                <div class="polaroid tilt-left" onclick="openLightbox(this)">
+                  <img src="photos/03.jpg" alt="回憶照片3">
+                  <div class="polaroid-caption">生日沒有吃過這種特製的蛋糕欸好酷</div>
+                </div>
+              </div>
+            </div>
+            <p class="story-text">
+              這個時期兩個人都還好瘦哦, 我們都還剛開始在認識彼此
+            </p>
+          </div>
+
+          <!-- 第 3 頁：2 張照片 -->
+          <div class="page" data-music="music/page3.mp3">
+            <div class="page-header">
+              <div class="page-date">CHAPTER 02</div>
+              <h2 class="page-title">美食與散步地圖</h2>
+            </div>
+            <div class="photo-grid">
+              <div class="polaroid tilt-right" onclick="openLightbox(this)">
+                <img src="photos/04.jpg" alt="回憶照片4">
+                <div class="polaroid-caption">這張照片我看了好多次</div>
+              </div>
+              <div class="polaroid tilt-left" onclick="openLightbox(this)">
+                <img src="photos/05.jpg" alt="回憶照片5">
+                <div class="polaroid-caption">下次還要再一起來！</div>
+              </div>
+            </div>
+            <p class="story-text">
+              不管去哪裡吃飯、看夜景或吹風，只要跟妳在一起，普通的日子都會發光。
+            </p>
+          </div>
+
+          <!-- 第 4 頁：3 張照片 -->
+          <div class="page" data-music="music/page4.mp3">
+            <div class="page-header">
+              <div class="page-date">CHAPTER 03</div>
+              <h2 class="page-title">偷偷拍下的瞬間</h2>
+            </div>
+            <div class="photo-grid">
+              <div class="polaroid tilt-left" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1043/600/400" alt="回憶照片6">
+                <div class="polaroid-caption">放空時的妳也很可愛</div>
+              </div>
+              <div class="photo-row">
+                <div class="polaroid tilt-right" onclick="openLightbox(this)">
+                  <img src="https://picsum.photos/id/1050/400/500" alt="回憶照片7">
+                  <div class="polaroid-caption">某個下午的微光</div>
+                </div>
+                <div class="polaroid tilt-left" onclick="openLightbox(this)">
+                  <img src="https://picsum.photos/id/1056/400/500" alt="回憶照片8">
+                  <div class="polaroid-caption">不想結束的行程</div>
+                </div>
+              </div>
+            </div>
+            <p class="story-text">
+              那些沒發限動、只留在相簿深處的畫面，其實才是我最常翻開的寶藏。
+            </p>
+          </div>
+
+          <!-- 第 5 頁：2 張照片 -->
+          <div class="page" data-music="music/page5.mp3">
+            <div class="page-header">
+              <div class="page-date">CHAPTER 04</div>
+              <h2 class="page-title">冬日裡的溫度</h2>
+            </div>
+            <div class="photo-grid">
+              <div class="polaroid tilt-right" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1069/600/400" alt="回憶照片9">
+                <div class="polaroid-caption">冷天裡最暖的陪伴</div>
+              </div>
+              <div class="polaroid tilt-left" onclick="openLightbox(this)">
+                <img src="https://picsum.photos/id/1074/600/400" alt="回憶照片10">
+                <div class="polaroid-caption">準備迎接下一個聖誕節</div>
+              </div>
+            </div>
+            <p class="story-text">
+              謝謝妳總是用笑聲接住我的疲憊，希望未來的每個冬天都能一起度過。
+            </p>
+          </div>
+
+          <!-- 第 6 頁：結尾頁（合上書本） -->
+          <div class="page cover-page" data-music="music/page6.mp3">
+            <div class="cover-badge">✨</div>
+            <h2 class="cover-title" style="font-size: 24px;">未完待續…</h2>
+            <p class="cover-subtitle">
+              這本小書的故事暫時寫到這裡<br>
+              但我們還有好多頁要一起填滿<br>
+              謝謝妳成為我今年最棒的聖誕禮物 ❤️
+            </p>
+            <button class="close-book-btn" onclick="closeBook()">合上書本 📕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-controls" id="book-controls">
+      <button class="nav-btn" id="prev-btn" onclick="changePage(-1)" disabled>← 上一頁</button>
+      <div class="page-indicator" id="page-indicator">1 / 6</div>
+      <button class="nav-btn" id="next-btn" onclick="handleNextClick()">下一頁 →</button>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="放大照片">
+    <p id="lightbox-caption"></p>
+  </div>
+
+  <script>
+    // ==================== 1. 進階飄雪（景深 + 閃爍 + 微風） ====================
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowflakes = [];
+    const SNOW_COUNT = 110;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createFlake(startTop = false) {
+      const depth = Math.random();
+      return {
+        x: Math.random() * canvas.width,
+        y: startTop ? -10 : Math.random() * canvas.height,
+        r: 1 + depth * 3.2,
+        vy: 0.45 + depth * 1.4,
+        vx: (Math.random() - 0.5) * 0.4,
+        swayAmp: 0.3 + depth * 0.8,
+        swayFreq: 0.008 + Math.random() * 0.012,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.35 + depth * 0.55,
+        twinkle: Math.random() * 0.02 + 0.005
+      };
+    }
+
+    for (let i = 0; i < SNOW_COUNT; i++) {
+      snowflakes.push(createFlake(false));
+    }
+
+    let snowTime = 0;
+    function drawSnow() {
+      snowTime++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const wind = Math.sin(snowTime * 0.005) * 0.35;
+
+      snowflakes.forEach((f, idx) => {
+        const currentAlpha = Math.max(0.15, Math.min(0.95, f.alpha + Math.sin(snowTime * f.twinkle + f.phase) * 0.15));
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${currentAlpha})`);
+        grad.addColorStop(0.6, `rgba(235, 245, 255, ${currentAlpha * 0.6})`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        f.y += f.vy;
+        f.x += f.vx + wind + Math.sin(f.y * f.swayFreq + f.phase) * f.swayAmp;
+
+        if (f.y > canvas.height + 10) {
+          snowflakes[idx] = createFlake(true);
+        } else if (f.x > canvas.width + 10) {
+          f.x = -10;
+        } else if (f.x < -10) {
+          f.x = canvas.width + 10;
+        }
+      });
+
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    // ==================== 2. 音樂控制 ====================
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('music-toggle');
+    let isPlaying = false;
+    let currentTrack = '';
+    let fadeTimer = null;
+    let switchSeq = 0;
+
+    function fadeVolume(targetVol, duration = 400, onDone) {
+      clearInterval(fadeTimer);
+      const steps = 16;
+      const interval = Math.max(16, duration / steps);
+      const startVol = bgm.volume;
+      const delta = (targetVol - startVol) / steps;
+      let i = 0;
+
+      fadeTimer = setInterval(() => {
+        i++;
+        bgm.volume = Math.max(0, Math.min(1, startVol + delta * i));
+        if (i >= steps) {
+          clearInterval(fadeTimer);
+          if (onDone) onDone();
+        }
+      }, interval);
+    }
+
+    async function playTrack(src, { forceFadeIn = true } = {}) {
+      if (!src) return;
+      if (currentTrack === src && !bgm.paused) return;
+
+      const seq = ++switchSeq;
+      const switchAndPlay = async () => {
+        if (seq !== switchSeq) return;
+        currentTrack = src;
+        bgm.src = src;
+        bgm.volume = 0;
+        try {
+          await bgm.play();
+          if (seq !== switchSeq) return;
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+          if (forceFadeIn) fadeVolume(0.85, 500);
+          else bgm.volume = 0.85;
+        } catch (_) {
+          if (seq !== switchSeq) return;
+          musicBtn.classList.remove('playing');
+        }
+      };
+
+      if (!bgm.paused && currentTrack !== src) {
+        fadeVolume(0, 300, () => {
+          if (seq !== switchSeq) return;
+          bgm.pause();
+          switchAndPlay();
+        });
+      } else {
+        switchAndPlay();
+      }
+    }
+
+    function toggleMusic() {
+      const activePage = pages[currentPage];
+      const pageTrack = activePage?.dataset.music || 'bgm.mp3';
+
+      if (isPlaying && !bgm.paused) {
+        switchSeq++;
+        fadeVolume(0, 250, () => {
+          bgm.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+        });
+      } else {
+        playTrack(currentTrack || pageTrack);
+      }
+    }
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // ==================== 3. 拆禮物 -> 自動開門進場 -> 故事書 ====================
+    const sceneGift = document.getElementById('scene-gift');
+    const sceneDoor = document.getElementById('scene-door');
+    const doorFrame = document.getElementById('door-frame');
+    const doorFlash = document.getElementById('door-flash');
+    const sceneBook = document.getElementById('scene-book');
+    const bookContainer = document.getElementById('book-swipe-area');
+    const bookControls = document.getElementById('book-controls');
+    const pages = document.querySelectorAll('.page');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const pageIndicator = document.getElementById('page-indicator');
+    const flipLeaf = document.getElementById('flip-leaf');
+
+    let currentPage = 0;
+    let isFlipping = false;
+    let isClosed = false;
+    let giftOpened = false;
+
+    document.getElementById('gift-trigger').addEventListener('click', () => {
+      if (giftOpened) return;
+      giftOpened = true;
+
+      document.getElementById('gift-box').classList.add('opened');
+      playTrack(pages[0]?.dataset.music || 'bgm.mp3');
+
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#d4af37', '#b83b3b', '#ffffff', '#2d4a3e']
+      });
+
+      setTimeout(() => {
+        sceneGift.classList.add('hidden');
+        sceneDoor.classList.remove('hidden');
+      }, 650);
+    });
+
+    let doorOpened = false;
+    doorFrame.addEventListener('click', () => {
+      if (doorOpened) return;
+      doorOpened = true;
+
+      doorFrame.classList.add('open');
+
+      setTimeout(() => {
+        sceneDoor.classList.add('entering');
+        doorFlash.classList.add('active');
+      }, 550);
+
+      setTimeout(() => {
+        sceneDoor.classList.add('hidden');
+        sceneBook.classList.remove('hidden');
+        doorFlash.classList.remove('active');
+      }, 1150);
+    });
+
+    // ==================== 4. 書本翻頁與合上書本 ====================
+    function updateControls() {
+      prevBtn.disabled = currentPage === 0;
+      pageIndicator.textContent = `${currentPage + 1} / ${pages.length}`;
+      if (currentPage === pages.length - 1) {
+        nextBtn.textContent = '合上書本 📕';
+      } else {
+        nextBtn.textContent = '下一頁 →';
+      }
+    }
+
+    function handleNextClick() {
+      if (currentPage === pages.length - 1) {
+        closeBook();
+      } else {
+        changePage(1);
+      }
+    }
+
+    function changePage(dir) {
+      if (isClosed) return;
+      const next = currentPage + dir;
+      if (isFlipping || next < 0 || next >= pages.length) return;
+      isFlipping = true;
+
+      const prevIdx = currentPage;
+      currentPage = next;
+      updateControls();
+
+      flipLeaf.classList.remove('forward', 'backward');
+      void flipLeaf.offsetWidth;
+      flipLeaf.classList.add(dir > 0 ? 'forward' : 'backward');
+
+      setTimeout(() => {
+        pages[prevIdx].classList.remove('active');
+        pages[currentPage].classList.add('active');
+        pages[currentPage].scrollTop = 0;
+
+        const nextTrack = pages[currentPage]?.dataset.music;
+        if (isPlaying && nextTrack) {
+          playTrack(nextTrack);
+        }
+      }, 310);
+
+      setTimeout(() => {
+        flipLeaf.classList.remove('forward', 'backward');
+        isFlipping = false;
+      }, 680);
+    }
+
+    function closeBook() {
+      if (isClosed || isFlipping) return;
+      isClosed = true;
+      bookControls.classList.add('hidden-ctrl');
+      bookContainer.classList.add('is-closed');
+
+      confetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.55 },
+        colors: ['#d4af37', '#f7df94', '#ffffff']
+      });
+    }
+
+    function reopenBook() {
+      if (!isClosed) return;
+      isClosed = false;
+      bookContainer.classList.remove('is-closed');
+
+      pages[currentPage].classList.remove('active');
+      currentPage = 0;
+      pages[currentPage].classList.add('active');
+      pages[currentPage].scrollTop = 0;
+      updateControls();
+      bookControls.classList.remove('hidden-ctrl');
+
+      const firstTrack = pages[0]?.dataset.music;
+      if (isPlaying && firstTrack) {
+        playTrack(firstTrack);
+      }
+    }
+
+    let touchStartX = 0;
+    bookContainer.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    bookContainer.addEventListener('touchend', e => {
+      if (isClosed) return;
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) {
+          if (currentPage === pages.length - 1) closeBook();
+          else changePage(1);
+        } else {
+          changePage(-1);
+        }
+      }
+    }, { passive: true });
+
+    // ==================== 5. 照片燈箱 ====================
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      const caption = el.querySelector('.polaroid-caption');
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-caption').textContent = caption ? caption.textContent : '';
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    updateControls();
+  </script>
+</body>
+</html>
