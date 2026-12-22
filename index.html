@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -9,7 +10,9 @@
   <!-- 載入圓潤可愛與文青感的 Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+    rel="stylesheet">
   <!-- 彩帶/雪花噴發特效套件 -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -71,11 +74,15 @@
       justify-content: center;
       cursor: pointer;
     }
+
     .music-btn.playing {
       animation: spin 4s linear infinite;
     }
+
     @keyframes spin {
-      100% { transform: rotate(360deg); }
+      100% {
+        transform: rotate(360deg);
+      }
     }
 
     /* 場景容器 */
@@ -89,6 +96,7 @@
       z-index: 10;
       transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     .scene.hidden {
       opacity: 0;
       visibility: hidden;
@@ -102,12 +110,14 @@
       align-items: center;
       cursor: pointer;
     }
+
     .gift-box {
       position: relative;
       width: 150px;
       height: 130px;
       animation: wobble 2s ease-in-out infinite;
     }
+
     .gift-lid {
       position: absolute;
       top: 0;
@@ -116,10 +126,11 @@
       height: 36px;
       background: var(--xmas-red);
       border-radius: 6px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
       z-index: 2;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s;
     }
+
     .gift-lid::before {
       content: '';
       position: absolute;
@@ -129,6 +140,7 @@
       height: 100%;
       background: var(--xmas-gold);
     }
+
     .gift-bow {
       position: absolute;
       top: -22px;
@@ -137,6 +149,7 @@
       font-size: 36px;
       line-height: 1;
     }
+
     .gift-body {
       position: absolute;
       bottom: 0;
@@ -145,8 +158,9 @@
       height: 100px;
       background: #9e2f2f;
       border-radius: 0 0 8px 8px;
-      box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
     }
+
     .gift-body::before {
       content: '';
       position: absolute;
@@ -156,13 +170,16 @@
       height: 100%;
       background: var(--xmas-gold);
     }
+
     .gift-box.opened {
       animation: none;
     }
+
     .gift-box.opened .gift-lid {
       transform: translateY(-90px) rotate(-18deg);
       opacity: 0;
     }
+
     .hint-text {
       margin-top: 28px;
       font-size: 16px;
@@ -170,30 +187,93 @@
       color: #f3e9d2;
       animation: pulse 1.8s infinite;
     }
+
     @keyframes wobble {
-      0%, 100% { transform: rotate(0deg); }
-      15% { transform: rotate(-4deg); }
-      30% { transform: rotate(4deg); }
-      45% { transform: rotate(-2deg); }
-      60% { transform: rotate(2deg); }
-      75% { transform: rotate(0deg); }
+
+      0%,
+      100% {
+        transform: rotate(0deg);
+      }
+
+      15% {
+        transform: rotate(-4deg);
+      }
+
+      30% {
+        transform: rotate(4deg);
+      }
+
+      45% {
+        transform: rotate(-2deg);
+      }
+
+      60% {
+        transform: rotate(2deg);
+      }
+
+      75% {
+        transform: rotate(0deg);
+      }
     }
+
     @keyframes pulse {
-      0%, 100% { opacity: 0.6; }
-      50% { opacity: 1; }
+
+      0%,
+      100% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
     }
 
     /* ==================== 第二幕：自動開門 + 穿門而入 ==================== */
     #scene-door {
-      background: rgba(18, 25, 36, 0.94);
-      perspective: 1400px;
-      transition: opacity 1.1s ease, visibility 1.1s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      perspective: 900px;
+    }
+
+    .door-suck-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .suck-word {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      color: #fff6e8;
+      font-size: var(--size, 1rem);
+      white-space: nowrap;
+      letter-spacing: 0.06em;
+      text-shadow: 0 0 16px rgba(255, 214, 150, 0.85);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .suck-word.is-ready {
+      opacity: var(--alpha, 0.9);
+    }
+
+    .suck-word.is-sucked {
+      left: 50%;
+      top: 50%;
+      opacity: 0;
+      filter: blur(6px);
+      transform:
+        translate(-50%, -50%) rotate(calc(var(--rot, 0deg) + var(--spin, 140deg))) scale(0.08);
     }
 
     #scene-door.entering {
       transform: scale(2.5);
       opacity: 0;
     }
+
     .door-frame {
       position: relative;
       width: 260px;
@@ -207,9 +287,11 @@
       transform-style: preserve-3d;
       transition: box-shadow 0.9s ease;
     }
+
     .door-frame.open {
       box-shadow: 0 0 120px rgba(255, 236, 179, 0.95);
     }
+
     .door-light-text {
       position: absolute;
       inset: 0;
@@ -225,9 +307,11 @@
       padding: 20px;
       transition: transform 0.95s ease, opacity 0.75s ease;
     }
+
     .door-frame.open .door-light-text {
       transition: transform 1.6s ease, opacity 1.35s ease;
     }
+
     .door-panel {
       position: absolute;
       top: 0;
@@ -240,28 +324,33 @@
       display: flex;
       align-items: center;
     }
+
     .door-left {
       left: 0;
       transform-origin: left center;
       justify-content: flex-end;
       padding-right: 12px;
     }
+
     .door-right {
       right: 0;
       transform-origin: right center;
       justify-content: flex-start;
       padding-left: 12px;
     }
+
     .door-knob {
       width: 14px;
       height: 14px;
       border-radius: 50%;
       background: var(--xmas-gold);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
     }
+
     .door-frame.open .door-left {
       transform: rotateY(-112deg);
     }
+
     .door-frame.open .door-right {
       transform: rotateY(112deg);
     }
@@ -275,8 +364,82 @@
       pointer-events: none;
       transition: opacity 0.55s ease;
     }
+
     .door-flash.active {
       opacity: 1;
+    }
+
+    .door-flashback {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      /* 高於門幕、低於燈箱/提示 */
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .door-flashback.is-active {
+      display: flex;
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .flashback-backdrop {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(48, 34, 24, 0.72), rgba(12, 10, 14, 0.96));
+      backdrop-filter: blur(4px);
+    }
+
+    .flashback-stage {
+      position: relative;
+      z-index: 1;
+      width: min(86vw, 560px);
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    .flashback-line {
+      margin: 0;
+      color: #fff6e8;
+      font-size: clamp(1.15rem, 4.4vw, 1.9rem);
+      line-height: 1.6;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 24px rgba(255, 224, 178, 0.45);
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+      filter: blur(6px);
+      transition: opacity 0.28s ease, transform 0.45s ease, filter 0.35s ease;
+    }
+
+    .flashback-line.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .flashback-line.is-exit {
+      opacity: 0;
+      transform: translateY(-8px) scale(1.03);
+      filter: blur(5px);
+    }
+
+    .flashback-skip {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 2;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 246, 232, 0.35);
+      border-radius: 999px;
+      background: rgba(20, 16, 14, 0.55);
+      color: rgba(255, 246, 232, 0.85);
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     /* ==================== 第三幕：故事書 + 真實翻頁 + 合上書本 ==================== */
@@ -285,9 +448,11 @@
       justify-content: space-between;
       transform: scale(0.92);
     }
+
     #scene-book:not(.hidden) {
       transform: scale(1);
     }
+
     .book-stage {
       width: 100%;
       max-width: 400px;
@@ -299,6 +464,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .book-container {
       width: 100%;
       height: 100%;
@@ -308,7 +474,7 @@
       box-shadow:
         -6px 0 0 #d6cbbd,
         -10px 0 0 #8c2d2d,
-        0 15px 35px rgba(0,0,0,0.45);
+        0 15px 35px rgba(0, 0, 0, 0.45);
       position: relative;
       overflow: hidden;
       display: flex;
@@ -316,13 +482,15 @@
       transform-style: preserve-3d;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
     }
+
     .book-container.is-closed {
       transform: scale(0.86) rotate(-1.5deg);
       box-shadow:
         -10px 0 0 #5e1919,
-        0 25px 50px rgba(0,0,0,0.65),
+        0 25px 50px rgba(0, 0, 0, 0.65),
         0 0 40px rgba(212, 175, 55, 0.25);
     }
+
     /* 書脊陰影 */
     .book-container::before {
       content: '';
@@ -331,7 +499,7 @@
       top: 0;
       bottom: 0;
       width: 22px;
-      background: linear-gradient(to right, rgba(0,0,0,0.22), rgba(0,0,0,0.05) 60%, transparent);
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.05) 60%, transparent);
       z-index: 30;
       pointer-events: none;
     }
@@ -344,7 +512,7 @@
       border-radius: 6px 18px 18px 6px;
       background: linear-gradient(145deg, #992c2c 0%, #6d1c1c 100%);
       border: 2px solid rgba(212, 175, 55, 0.45);
-      box-shadow: inset 18px 0 28px rgba(0,0,0,0.35);
+      box-shadow: inset 18px 0 28px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -358,6 +526,7 @@
       pointer-events: none;
       transition: transform 0.95s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.45s ease;
     }
+
     .closed-cover::before {
       content: '';
       position: absolute;
@@ -366,15 +535,18 @@
       border-radius: 4px 12px 12px 4px;
       pointer-events: none;
     }
+
     .book-container.is-closed .closed-cover {
       transform: rotateY(0deg);
       opacity: 1;
       pointer-events: auto;
     }
+
     .closed-cover-icon {
       font-size: 46px;
       margin-bottom: 14px;
     }
+
     .closed-cover-title {
       font-family: 'Noto Serif TC', serif;
       font-size: 24px;
@@ -382,12 +554,14 @@
       color: #f7df94;
       margin-bottom: 10px;
     }
+
     .closed-cover-sub {
       font-size: 13px;
       line-height: 1.8;
       color: rgba(243, 228, 190, 0.85);
       margin-bottom: 26px;
     }
+
     .reopen-btn {
       background: rgba(212, 175, 55, 0.16);
       border: 1px solid rgba(212, 175, 55, 0.7);
@@ -415,6 +589,7 @@
       flex-direction: column;
       background: linear-gradient(90deg, #efe8dc 0%, var(--paper-cream) 8%, var(--paper-cream) 100%);
     }
+
     .page.active {
       display: flex;
     }
@@ -427,47 +602,72 @@
       pointer-events: none;
       border-radius: 4px 16px 16px 4px;
       background:
-        linear-gradient(
-          90deg,
-          rgba(0,0,0,0.26) 0%,
-          rgba(255,255,255,0.45) 14%,
+        linear-gradient(90deg,
+          rgba(0, 0, 0, 0.26) 0%,
+          rgba(255, 255, 255, 0.45) 14%,
           var(--paper-cream) 36%,
           #e3dacb 92%,
-          rgba(0,0,0,0.18) 100%
-        );
-      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+          rgba(0, 0, 0, 0.18) 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
       opacity: 0;
     }
+
     .flip-leaf.forward {
       transform-origin: left center;
       animation: flipForward 0.68s cubic-bezier(0.35, 0.04, 0.25, 1) forwards;
     }
+
     .flip-leaf.backward {
       transform-origin: right center;
       animation: flipBackward 0.68s cubic-bezier(0.35, 0.04, 0.25, 1) forwards;
     }
 
     @keyframes flipForward {
-      0% { opacity: 0.95; transform: rotateY(0deg) scaleX(1); }
-      45% { opacity: 1; transform: rotateY(-88deg) scaleX(0.92); }
-      100% { opacity: 0; transform: rotateY(-172deg) scaleX(0.82); }
+      0% {
+        opacity: 0.95;
+        transform: rotateY(0deg) scaleX(1);
+      }
+
+      45% {
+        opacity: 1;
+        transform: rotateY(-88deg) scaleX(0.92);
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotateY(-172deg) scaleX(0.82);
+      }
     }
+
     @keyframes flipBackward {
-      0% { opacity: 0.95; transform: rotateY(0deg) scaleX(1); }
-      45% { opacity: 1; transform: rotateY(88deg) scaleX(0.92); }
-      100% { opacity: 0; transform: rotateY(172deg) scaleX(0.82); }
+      0% {
+        opacity: 0.95;
+        transform: rotateY(0deg) scaleX(1);
+      }
+
+      45% {
+        opacity: 1;
+        transform: rotateY(88deg) scaleX(0.92);
+      }
+
+      100% {
+        opacity: 0;
+        transform: rotateY(172deg) scaleX(0.82);
+      }
     }
 
     .page-header {
       text-align: center;
       margin-bottom: 14px;
     }
+
     .page-date {
       font-size: 12px;
       color: var(--xmas-red);
       letter-spacing: 1.5px;
       font-weight: 700;
     }
+
     .page-title {
       font-family: 'Noto Serif TC', serif;
       font-size: 20px;
@@ -481,22 +681,34 @@
       gap: 10px;
       margin: 6px 0 10px;
     }
+
     .photo-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+
     .polaroid {
       background: #fff;
       padding: 8px 8px 22px 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
       border-radius: 3px;
       transition: transform 0.3s ease;
       cursor: zoom-in;
     }
-    .polaroid.tilt-left { transform: rotate(-2deg); }
-    .polaroid.tilt-right { transform: rotate(2deg); }
-    .polaroid:active { transform: scale(1.02) rotate(0deg); }
+
+    .polaroid.tilt-left {
+      transform: rotate(-2deg);
+    }
+
+    .polaroid.tilt-right {
+      transform: rotate(2deg);
+    }
+
+    .polaroid:active {
+      transform: scale(1.02) rotate(0deg);
+    }
+
     .polaroid img {
       width: 100%;
       aspect-ratio: 3 / 4;
@@ -505,6 +717,7 @@
       border-radius: 2px;
       background: #eee;
     }
+
     .polaroid-caption {
       font-size: 11px;
       color: #665c53;
@@ -525,16 +738,19 @@
       align-items: center;
       text-align: center;
     }
+
     .cover-badge {
       font-size: 48px;
       margin-bottom: 12px;
     }
+
     .cover-title {
       font-family: 'Noto Serif TC', serif;
       font-size: 28px;
       color: var(--xmas-red);
       margin-bottom: 12px;
     }
+
     .cover-subtitle {
       font-size: 14px;
       color: #665c53;
@@ -553,6 +769,7 @@
       box-shadow: 0 6px 16px rgba(184, 59, 59, 0.35);
       cursor: pointer;
     }
+
     .close-book-btn:active {
       transform: scale(0.96);
     }
@@ -566,10 +783,12 @@
       padding: 12px 4px 4px;
       transition: opacity 0.4s ease;
     }
+
     .book-controls.hidden-ctrl {
       opacity: 0;
       pointer-events: none;
     }
+
     .nav-btn {
       background: rgba(255, 255, 255, 0.15);
       border: 1px solid rgba(255, 255, 255, 0.3);
@@ -580,10 +799,12 @@
       cursor: pointer;
       backdrop-filter: blur(4px);
     }
+
     .nav-btn:disabled {
       opacity: 0.3;
       cursor: not-allowed;
     }
+
     .page-indicator {
       font-size: 13px;
       letter-spacing: 2px;
@@ -593,7 +814,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(0, 0, 0, 0.85);
       z-index: 200;
       display: flex;
       flex-direction: column;
@@ -604,16 +825,19 @@
       pointer-events: none;
       transition: opacity 0.3s;
     }
+
     .lightbox.active {
       opacity: 1;
       pointer-events: auto;
     }
+
     .lightbox img {
       max-width: 100%;
       max-height: 75vh;
       border-radius: 6px;
       border: 6px solid #fff;
     }
+
     .lightbox p {
       color: #fff;
       margin-top: 12px;
@@ -621,10 +845,20 @@
     }
   </style>
 </head>
+
 <body>
 
   <canvas id="snow-canvas"></canvas>
   <div class="door-flash" id="door-flash"></div>
+
+  <!-- 貼這裡：開門文字閃回層 -->
+  <div class="door-flashback" id="door-flashback" aria-hidden="true">
+    <div class="flashback-backdrop"></div>
+    <div class="flashback-stage">
+      <p class="flashback-line" id="flashback-text"></p>
+    </div>
+    <button type="button" class="flashback-skip" id="flashback-skip">跳過回憶 →</button>
+  </div>
 
   <audio id="bgm" loop preload="metadata"></audio>
   <button class="music-btn" id="music-toggle" title="切換音樂">♪</button>
@@ -637,11 +871,11 @@
         <div class="gift-lid"></div>
         <div class="gift-body"></div>
       </div>
-      <p class="hint-text">點擊拆開你的聖誕禮物 ✨</p>
+      <p class="hint-text">點擊拆開我們的聖誕紀念 ✨</p>
     </div>
   </section>
 
-  <!-- ==================== 第二幕：自動開門進場 ==================== -->
+  <!-- ==================== 第二幕：開門進場 ==================== -->
   <section class="scene hidden" id="scene-door">
     <div class="door-frame" id="door-frame" style="cursor: pointer;">
       <div class="door-light-text">
@@ -655,6 +889,10 @@
       </div>
     </div>
     <p class="hint-text"> 推開這扇門 ✨</p>
+
+    <!-- 新增：開門時被吸進門裡的回憶文字群 -->
+
+    <div class="door-suck-layer" id="door-suck-layer" aria-hidden="true"></div>
   </section>
 
   <!-- ==================== 第三幕：故事書（共 6 頁） ==================== -->
@@ -689,26 +927,26 @@
           <div class="page" data-music="music/page2.mp3">
             <div class="page-header">
               <div class="page-date">CHAPTER 01</div>
-              <h2 class="page-title">一起走過的小日子</h2>
+              <h2 class="page-title">PPW & YY</h2>
             </div>
             <div class="photo-grid">
               <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                <img src="photos/01.jpg" alt="回憶照片1">
+                <img data-photo="p2-1" alt="回憶照片1">
                 <div class="polaroid-caption">故事大概是從這附近開始的</div>
               </div>
               <div class="photo-row">
                 <div class="polaroid tilt-right" onclick="openLightbox(this)">
-                  <img src="photos/02.jpg" alt="回憶照片2">
-                  <div class="polaroid-caption">還記不記得二分搜尋法, 忘記的話回去重學</div>
+                  <img data-photo="p2-2" alt="回憶照片2">
+                  <div class="polaroid-caption">突然就有人幫我過生日了呀~</div>
                 </div>
                 <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                  <img src="photos/03.jpg" alt="回憶照片3">
+                  <img data-photo="p2-3" alt="回憶照片3">
                   <div class="polaroid-caption">生日沒有吃過這種特製的蛋糕欸好酷</div>
                 </div>
               </div>
             </div>
             <p class="story-text">
-              這個時期兩個人都還好瘦哦, 我們都還剛開始在認識彼此
+              這個時期兩個人都還好瘦哦, 我們都剛開始認識彼此
             </p>
           </div>
 
@@ -716,20 +954,20 @@
           <div class="page" data-music="music/page3.mp3">
             <div class="page-header">
               <div class="page-date">CHAPTER 02</div>
-              <h2 class="page-title">美食與散步地圖</h2>
+              <h2 class="page-title">到處趴趴造</h2>
             </div>
             <div class="photo-grid">
               <div class="polaroid tilt-right" onclick="openLightbox(this)">
-                <img src="photos/04.jpg" alt="回憶照片4">
-                <div class="polaroid-caption">這張照片我看了好多次</div>
+                <img data-photo="p3-1" alt="回憶照片4">
+                <div class="polaroid-caption">有時候跑去中山</div>
               </div>
               <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                <img src="photos/05.jpg" alt="回憶照片5">
-                <div class="polaroid-caption">下次還要再一起來！</div>
+                <img data-photo="p3-2" alt="回憶照片5">
+                <div class="polaroid-caption">在漢來我們第一次一起過夜哦</div>
               </div>
             </div>
             <p class="story-text">
-              不管去哪裡吃飯、看夜景或吹風，只要跟妳在一起，普通的日子都會發光。
+              有段時間很常吵架, 但我們也漸漸地找到了相處的默契
             </p>
           </div>
 
@@ -737,26 +975,26 @@
           <div class="page" data-music="music/page4.mp3">
             <div class="page-header">
               <div class="page-date">CHAPTER 03</div>
-              <h2 class="page-title">偷偷拍下的瞬間</h2>
+              <h2 class="page-title">心動時刻</h2>
             </div>
             <div class="photo-grid">
               <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                <img src="https://picsum.photos/id/1043/600/400" alt="回憶照片6">
-                <div class="polaroid-caption">放空時的妳也很可愛</div>
+                <img data-photo="p4-1" alt="回憶照片6">
+                <div class="polaroid-caption">跑去鶯歌結果沒有看煙火</div>
               </div>
               <div class="photo-row">
                 <div class="polaroid tilt-right" onclick="openLightbox(this)">
-                  <img src="https://picsum.photos/id/1050/400/500" alt="回憶照片7">
-                  <div class="polaroid-caption">某個下午的微光</div>
+                  <img data-photo="p4-2" alt="回憶照片7">
+                  <div class="polaroid-caption">還記不記得二分搜尋法, 忘記了沒關係, 我教你</div>
                 </div>
                 <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                  <img src="https://picsum.photos/id/1056/400/500" alt="回憶照片8">
-                  <div class="polaroid-caption">不想結束的行程</div>
+                  <img data-photo="p4-3" alt="回憶照片8">
+                  <div class="polaroid-caption">流行音樂展, 和你一起聽歌真的印象很深刻, 好想停在那個瞬間</div>
                 </div>
               </div>
             </div>
             <p class="story-text">
-              那些沒發限動、只留在相簿深處的畫面，其實才是我最常翻開的寶藏。
+              很多留在相簿裡面的照片, 是我會不斷回味的寶藏
             </p>
           </div>
 
@@ -764,20 +1002,20 @@
           <div class="page" data-music="music/page5.mp3">
             <div class="page-header">
               <div class="page-date">CHAPTER 04</div>
-              <h2 class="page-title">冬日裡的溫度</h2>
+              <h2 class="page-title">旅行的意義</h2>
             </div>
             <div class="photo-grid">
               <div class="polaroid tilt-right" onclick="openLightbox(this)">
-                <img src="https://picsum.photos/id/1069/600/400" alt="回憶照片9">
-                <div class="polaroid-caption">冷天裡最暖的陪伴</div>
+                <img data-photo="p5-1" alt="回憶照片9">
+                <div class="polaroid-caption">對我來說旅行的意義, 是和自己喜歡的人一起到不同的國家去晃悠. 不需要任何目的</div>
               </div>
               <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                <img src="https://picsum.photos/id/1074/600/400" alt="回憶照片10">
-                <div class="polaroid-caption">準備迎接下一個聖誕節</div>
+                <img data-photo="p5-2" alt="回憶照片10">
+                <div class="polaroid-caption">阿鼻這樣笑起來很可愛, 希望今後可以看到更多這樣的你</div>
               </div>
             </div>
             <p class="story-text">
-              謝謝妳總是用笑聲接住我的疲憊，希望未來的每個冬天都能一起度過。
+              有些事情我並不感興趣, 但有你在旁邊的時候會讓我更願意去嘗試, 就算最後不喜歡我也覺得我們更靠近了
             </p>
           </div>
 
@@ -788,7 +1026,7 @@
             <p class="cover-subtitle">
               這本小書的故事暫時寫到這裡<br>
               但我們還有好多頁要一起填滿<br>
-              謝謝妳成為我今年最棒的聖誕禮物 ❤️
+              希望我們可以成為彼此最好的禮物 ❤️
             </p>
             <button class="close-book-btn" onclick="closeBook()">合上書本 📕</button>
           </div>
@@ -875,6 +1113,92 @@
       requestAnimationFrame(drawSnow);
     }
     drawSnow();
+
+    // 開門時被吸進門裡的回憶文字群
+    const DOOR_MEMORIES = [
+      '阿鼻你真的好可愛哦', '林雅茵你好像一顆湯圓', '為什麼我們一直在吵架', '你真的很愛生氣欸',
+      '我好想揍你一拳', '我覺得我們有點靠太近了', '我覺得我們沒有火花', '你不要在那邊給我裝可愛',
+      '潘品文你是不是想我了', '過來給我抱抱~', '我不想跟你吵了',
+      '金牛座跟天秤座真的很不適合欸', '欸今天要不要吃飯', '吃完飯要去談戀愛嗎？'
+    ];
+
+    function suckWordsIntoDoor() {
+      const layer = document.getElementById('door-suck-layer');
+      if (!layer) return;
+
+      layer.innerHTML = '';
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pool = [...DOOR_MEMORIES].sort(() => Math.random() - 0.5);
+
+      const batchSize = 3;          // 每次大約 2~3 句一起出現
+      const batchGap = 620;         // 每波間隔（ms），調大 = 節奏更慢、更久
+      const flyDuration = 1650;     // 單句被吸進門的飛行時間（ms）
+      const totalBatches = Math.min(6, Math.ceil(pool.length / batchSize));
+
+      const spawnOneWord = (text, slotIndex, totalInBatch) => {
+        const el = document.createElement('span');
+        el.className = 'suck-word';
+        el.textContent = text;
+
+        // 讓同一波的 2~3 句分散在不同方位，避免重疊
+        const baseAngle = (Math.PI * 2 * slotIndex) / Math.max(1, totalInBatch);
+        const angle = baseAngle + (Math.random() - 0.5) * 0.7;
+        const radiusX = vw * (0.24 + Math.random() * 0.24);
+        const radiusY = vh * (0.20 + Math.random() * 0.25);
+
+        const startX = Math.cos(angle) * radiusX;
+        const startY = Math.sin(angle) * radiusY;
+        const startRot = (Math.random() - 0.5) * 20;
+        const endRot = startRot + (Math.random() > 0.5 ? 120 : -120);
+        const size = (0.95 + Math.random() * 0.55).toFixed(2) + 'rem';
+        const delay = slotIndex * 110;
+
+        el.style.setProperty('--size', size);
+        layer.appendChild(el);
+
+        const anim = el.animate([
+          {
+            opacity: 0,
+            transform: `translate(-50%, -50%) translate3d(${startX}px, ${startY}px, 0) rotate(${startRot}deg) scale(1)`
+          },
+          {
+            opacity: 0.96,
+            offset: 0.25,
+            transform: `translate(-50%, -50%) translate3d(${startX * 0.82}px, ${startY * 0.82}px, 0) rotate(${startRot}deg) scale(1)`
+          },
+          {
+            opacity: 0,
+            transform: `translate(-50%, -50%) translate3d(0px, 0px, 0) rotate(${endRot}deg) scale(0.08)`
+          }
+        ], {
+          duration: flyDuration,
+          delay,
+          easing: 'cubic-bezier(0.45, 0.05, 0.8, 0.35)',
+          fill: 'forwards'
+        });
+
+        anim.onfinish = () => el.remove();
+      };
+
+      for (let b = 0; b < totalBatches; b++) {
+        setTimeout(() => {
+          const start = b * batchSize;
+          const chunk = pool.slice(start, start + batchSize);
+          if (!chunk.length) return;
+
+          chunk.forEach((text, idx) => {
+            spawnOneWord(text, idx, chunk.length);
+          });
+        }, b * batchGap);
+      }
+
+      const cleanupAfter = totalBatches * batchGap + flyDuration + 300;
+      setTimeout(() => {
+        layer.innerHTML = '';
+      }, cleanupAfter);
+    }
 
     // ==================== 2. 音樂控制 ====================
     const bgm = document.getElementById('bgm');
@@ -998,17 +1322,21 @@
       doorOpened = true;
 
       doorFrame.classList.add('open');
+      suckWordsIntoDoor();
+
+      // 依吸字總時長抓亮光與進書本時機
+      const totalSuckMs = 7500;
 
       setTimeout(() => {
         sceneDoor.classList.add('entering');
         doorFlash.classList.add('active');
-      }, 550);
+      }, totalSuckMs - 700);
 
       setTimeout(() => {
         sceneDoor.classList.add('hidden');
         sceneBook.classList.remove('hidden');
         doorFlash.classList.remove('active');
-      }, 1150);
+      }, totalSuckMs);
     });
 
     // ==================== 4. 書本翻頁與合上書本 ====================
@@ -1127,5 +1455,20 @@
 
     updateControls();
   </script>
+  <script src="./photos.js"></script>
+  <script>
+    const PHOTO_URLS = window.PHOTO_URLS || {};
+    document.querySelectorAll('img[data-photo]').forEach(img => {
+      const key = img.dataset.photo;
+      if (PHOTO_URLS[key]) {
+        img.src = PHOTO_URLS[key];
+      }
+      img.addEventListener('error', () => {
+        img.style.background = '#e8e0d5';
+        img.alt = '照片暫時無法載入（可能已過期）';
+      }, { once: true });
+    });
+  </script>
 </body>
+
 </html>
