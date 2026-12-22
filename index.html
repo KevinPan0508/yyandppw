@@ -931,24 +931,23 @@
               往左滑，或是點下方按鈕翻頁吧 ❤️
             </p>
           </div>
-
           <!-- 第 2 頁：3 張照片 -->
           <div class="page" data-music="music/page2.mp3">
             <div class="page-header">
               <div class="page-date">CHAPTER 01</div>
-              <h2 class="page-title">PPW & YY</h2>
+              <h2 class="page-title">PPW &amp; YY</h2>
             </div>
             <div class="photo-grid">
-              <div class="polaroid tilt-left" onclick="openLightbox(this)">
+              <div class="polaroid tilt-left" data-secret="那時候其實緊張到不行，還假裝很鎮定。" onclick="openLightbox(this)">
                 <img data-photo="p2-1" alt="回憶照片1">
                 <div class="polaroid-caption">故事大概是從這附近開始的</div>
               </div>
               <div class="photo-row">
-                <div class="polaroid tilt-right" onclick="openLightbox(this)">
+                <div class="polaroid tilt-right" data-secret="" onclick="openLightbox(this)">
                   <img data-photo="p2-2" alt="回憶照片2">
                   <div class="polaroid-caption">突然就有人幫我過生日了呀~</div>
                 </div>
-                <div class="polaroid tilt-left" onclick="openLightbox(this)">
+                <div class="polaroid tilt-left" data-secret="" onclick="openLightbox(this)">
                   <img data-photo="p2-3" alt="回憶照片3">
                   <div class="polaroid-caption">生日沒有吃過這種特製的蛋糕欸好酷</div>
                 </div>
@@ -959,6 +958,7 @@
             </p>
           </div>
 
+
           <!-- 第 3 頁：2 張照片 -->
           <div class="page" data-music="music/page3.mp3">
             <div class="page-header">
@@ -966,81 +966,83 @@
               <h2 class="page-title">到處趴趴造</h2>
             </div>
             <div class="photo-grid">
-              <div class="polaroid tilt-right" onclick="openLightbox(this)">
+              <div class="polaroid tilt-right" data-secret="隨便晃晃也好開心，跟你出門完全不用排行程" onclick="openLightbox(this)">
                 <img data-photo="p3-1" alt="回憶照片4">
                 <div class="polaroid-caption">有時候跑去中山</div>
               </div>
-              <div class="polaroid tilt-left" onclick="openLightbox(this)">
+              <div class="polaroid tilt-left" data-secret="第一次看到瘋女人吹頭嘿嘿" onclick="openLightbox(this)">
                 <img data-photo="p3-2" alt="回憶照片5">
                 <div class="polaroid-caption">在漢來我們第一次一起過夜哦</div>
               </div>
             </div>
-            <p class="story-text">
-              有段時間很常吵架, 但我們也漸漸地找到了相處的默契
-            </p>
           </div>
+          <p class="story-text">
+            有段時間很常吵架, 但我們也漸漸地找到了相處的默契
+          </p>
+        </div>
 
-          <!-- 第 4 頁：3 張照片 -->
-          <div class="page" data-music="music/page4.mp3">
-            <div class="page-header">
-              <div class="page-date">CHAPTER 03</div>
-              <h2 class="page-title">心動時刻</h2>
-            </div>
-            <div class="photo-grid">
-              <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                <img data-photo="p4-1" alt="回憶照片6">
-                <div class="polaroid-caption">跑去鶯歌結果沒有看煙火</div>
-              </div>
-              <div class="photo-row">
-                <div class="polaroid tilt-right" onclick="openLightbox(this)">
-                  <img data-photo="p4-2" alt="回憶照片7">
-                  <div class="polaroid-caption">還記不記得二分搜尋法, 忘記了沒關係, 我教你</div>
-                </div>
-                <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                  <img data-photo="p4-3" alt="回憶照片8">
-                  <div class="polaroid-caption">流行音樂展, 和你一起聽歌真的印象很深刻, 好想停在那個瞬間</div>
-                </div>
-              </div>
-            </div>
-            <p class="story-text">
-              很多留在相簿裡面的照片, 是我會不斷回味的寶藏
-            </p>
+        <!-- 第 4 頁：3 張照片 -->
+        <div class="page" data-music="music/page4.mp3">
+          <div class="page-header">
+            <div class="page-date">CHAPTER 03</div>
+            <h2 class="page-title">心動時刻</h2>
           </div>
-
-          <!-- 第 5 頁：2 張照片 -->
-          <div class="page" data-music="music/page5.mp3">
-            <div class="page-header">
-              <div class="page-date">CHAPTER 04</div>
-              <h2 class="page-title">旅行的意義</h2>
+          <div class="photo-grid">
+            <div class="polaroid tilt-left" data-secret="結果兩個人點了500元鹽酥雞窩在飯店" onclick="openLightbox(this)">
+              <img data-photo="p4-1" alt="回憶照片6">
+              <div class="polaroid-caption">跑去鶯歌結果沒有看煙火</div>
             </div>
-            <div class="photo-grid">
-              <div class="polaroid tilt-right" onclick="openLightbox(this)">
-                <img data-photo="p5-1" alt="回憶照片9">
-                <div class="polaroid-caption">對我來說旅行的意義, 是和自己喜歡的人一起到不同的國家去晃悠. 不需要任何目的</div>
+            <div class="photo-row">
+              <div class="polaroid tilt-right" data-secret="我記得你說你很喜歡我跟你講解這些的時候" onclick="openLightbox(this)">
+                <img data-photo="p4-2" alt="回憶照片7">
+                <div class="polaroid-caption">還記不記得二分搜尋法, 忘記了沒關係, 我教你</div>
               </div>
-              <div class="polaroid tilt-left" onclick="openLightbox(this)">
-                <img data-photo="p5-2" alt="回憶照片10">
-                <div class="polaroid-caption">阿鼻這樣笑起來很可愛, 希望今後可以看到更多這樣的你</div>
+              <div class="polaroid tilt-left" data-secret="兩個人坐在那邊聽音樂很浪漫哦~" onclick="openLightbox(this)">
+                <img data-photo="p4-3" alt="回憶照片8">
+                <div class="polaroid-caption">流行音樂展, 和你一起聽歌真的印象很深刻, 好想停在那個瞬間</div>
               </div>
             </div>
-            <p class="story-text">
-              有些事情我並不感興趣, 但有你在旁邊的時候會讓我更願意去嘗試, 就算最後不喜歡我也覺得我們更靠近了
-            </p>
           </div>
+          <p class="story-text">
+            很多留在相簿裡面的照片, 是我會不斷回味的寶藏
+          </p>
+        </div>
 
-          <!-- 第 6 頁：結尾頁（合上書本） -->
-          <div class="page cover-page" data-music="music/page6.mp3">
-            <div class="cover-badge">✨</div>
-            <h2 class="cover-title" style="font-size: 24px;">未完待續…</h2>
-            <p class="cover-subtitle">
-              這本小書的故事暫時寫到這裡<br>
-              但我們還有好多頁要一起填滿<br>
-              希望我們可以成為彼此最好的禮物 ❤️
-            </p>
-            <button class="close-book-btn" onclick="closeBook()">合上書本 📕</button>
+        <!-- 第 5 頁：2 張照片 -->
+        <div class="page" data-music="music/page5.mp3">
+          <div class="page-header">
+            <div class="page-date">CHAPTER 04</div>
+            <h2 class="page-title">旅行的意義</h2>
+          </div>
+          <div class="photo-grid">
+            <div class="polaroid tilt-right" data-secret="迷路也不急，只要你還在旁邊，哪裡都算去對了地方。" onclick="openLightbox(this)">
+              <img data-photo="p5-1" alt="回憶照片9">
+              <div class="polaroid-caption">對我來說旅行的意義, 是和自己喜歡的人一起到不同的國家去晃悠. 不需要任何目的</div>
+            </div>
+            <div class="polaroid tilt-left" data-secret="這張我每次翻到都會忍不住跟著笑出來，想把你每個瞬間都收好。" onclick="openLightbox(this)">
+              <img data-photo="p5-2" alt="回憶照片10">
+              <div class="polaroid-caption">阿鼻這樣笑起來很可愛, 希望今後可以看到更多這樣的你</div>
+            </div>
           </div>
         </div>
+        <p class="story-text">
+          有些事情我並不感興趣, 但有你在旁邊的時候會讓我更願意去嘗試, 就算最後不喜歡我也覺得我們更靠近了
+        </p>
       </div>
+
+      <!-- 第 6 頁：結尾頁（合上書本） -->
+      <div class="page cover-page" data-music="music/page6.mp3">
+        <div class="cover-badge">✨</div>
+        <h2 class="cover-title" style="font-size: 24px;">未完待續…</h2>
+        <p class="cover-subtitle">
+          這本小書的故事暫時寫到這裡<br>
+          但我們還有好多頁要一起填滿<br>
+          希望我們可以成為彼此最好的禮物 ❤️
+        </p>
+        <button class="close-book-btn" onclick="closeBook()">合上書本 📕</button>
+      </div>
+    </div>
+    </div>
     </div>
 
     <div class="book-controls" id="book-controls">
@@ -1181,7 +1183,7 @@
         el.style.setProperty('--size', `${size.toFixed(2)}rem`);
         layer.appendChild(el);
 
-const anim = el.animate([
+        const anim = el.animate([
           // 0. 外圍淡入
           {
             opacity: 0,
@@ -1477,17 +1479,49 @@ const anim = el.animate([
     // ==================== 5. 照片燈箱 ====================
     function openLightbox(el) {
       const img = el.querySelector('img');
-      const caption = el.querySelector('.polaroid-caption');
-      document.getElementById('lightbox-img').src = img.src;
-      document.getElementById('lightbox-caption').textContent = caption ? caption.textContent : '';
-      document.getElementById('lightbox').classList.add('active');
-    }
+      const bookCaption = el.querySelector('.polaroid-caption')?.textContent?.trim() || '';
+      const secretCaption = el.dataset.secret?.trim();
+      const displayCaption = secretCaption || bookCaption;
 
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = lightbox?.querySelector('img');
+      const lbCaption =
+        lightbox?.querySelector('.lightbox-caption') ||
+        lightbox?.querySelector('.lb-caption') ||
+        document.getElementById('lightbox-caption') ||
+        document.getElementById('lightboxCaption');
+
+      if (!lightbox || !lbImg) {
+        console.warn('找不到 #lightbox 或裡面的 img');
+        return;
+      }
+
+      lbImg.src = img?.currentSrc || img?.src || '';
+      lbImg.alt = img?.alt || '';
+
+      if (!lbCaption) {
+        console.warn('找不到 lightbox 的文字容器');
+      } else {
+        lbCaption.textContent = displayCaption;
+        lbCaption.style.display = 'block';
+        lbCaption.style.visibility = 'visible';
+        lbCaption.animate(
+          [
+            { opacity: 0, transform: 'translateY(4px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ],
+          { duration: 220, easing: 'ease-out', fill: 'forwards' }
+        );
+      }
+
+      lightbox.classList.add('active');
+    }
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('active');
     }
 
     updateControls();
+
   </script>
   <script src="./photos.js"></script>
   <script>
