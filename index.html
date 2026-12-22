@@ -6,10 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <!-- 防止搜尋引擎索引到私人照片 -->
   <meta name="robots" content="noindex, nofollow">
-  <title>Merry Christmas 給最特別的妳</title>
+  <title>YY & PPW</title>
   <!-- 載入圓潤可愛與文青感的 Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
     rel="stylesheet">
@@ -247,11 +248,20 @@
       position: fixed;
       left: 50%;
       top: 50%;
-      color: #fff6e8;
-      font-size: var(--size, 1rem);
+      transform-origin: center center;
+      color: #fffdf9;
+      /* 直接對齊書本內文的字體設定 */
+      font-family: var(--book-font, var(--font-body, "Noto Serif TC", "PingFang TC", serif));
+      font-size: var(--size, 1.18rem);
+      font-weight: 600;
       white-space: nowrap;
-      letter-spacing: 0.06em;
-      text-shadow: 0 0 16px rgba(255, 214, 150, 0.85);
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      padding: 0;
+      text-shadow:
+        0 0 2px rgba(0, 0, 0, 0.98),
+        0 2px 8px rgba(0, 0, 0, 0.92),
+        0 0 18px rgba(255, 214, 150, 0.55);
       opacity: 0;
       will-change: transform, opacity;
     }
@@ -879,7 +889,6 @@
   <section class="scene hidden" id="scene-door">
     <div class="door-frame" id="door-frame" style="cursor: pointer;">
       <div class="door-light-text">
-        這是我們的<br>第一個聖誕節
       </div>
       <div class="door-panel door-left">
         <div class="door-knob"></div>
@@ -1130,11 +1139,12 @@
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      const isMobile = vw <= 600;
       const pool = [...DOOR_MEMORIES].sort(() => Math.random() - 0.5);
 
-      const batchSize = 3;          // 每次大約 2~3 句一起出現
-      const batchGap = 620;         // 每波間隔（ms），調大 = 節奏更慢、更久
-      const flyDuration = 1650;     // 單句被吸進門的飛行時間（ms）
+      const batchSize = isMobile ? 2 : 3;
+      const batchGap = 1150;
+      const flyDuration = 3400;
       const totalBatches = Math.min(6, Math.ceil(pool.length / batchSize));
 
       const spawnOneWord = (text, slotIndex, totalInBatch) => {
@@ -1142,40 +1152,64 @@
         el.className = 'suck-word';
         el.textContent = text;
 
-        // 讓同一波的 2~3 句分散在不同方位，避免重疊
+        const doorRect = doorFrame?.getBoundingClientRect();
+        const centerX = doorRect ? doorRect.left + doorRect.width * 0.5 : vw * 0.5;
+        const verticalBias = isMobile ? vh * 0.08 : vh * 0.04;
+        const centerY = (doorRect ? doorRect.top + doorRect.height * 0.5 : vh * 0.5) + verticalBias;
+
         const baseAngle = (Math.PI * 2 * slotIndex) / Math.max(1, totalInBatch);
-        const angle = baseAngle + (Math.random() - 0.5) * 0.7;
-        const radiusX = vw * (0.24 + Math.random() * 0.24);
-        const radiusY = vh * (0.20 + Math.random() * 0.25);
+        const angle = baseAngle + (Math.random() - 0.5) * 0.5;
+        const radiusX = vw * (isMobile ? 0.22 : 0.26) + Math.random() * (vw * 0.06);
+        const radiusY = vh * (isMobile ? 0.14 : 0.18) + Math.random() * (vh * 0.06);
 
-        const startX = Math.cos(angle) * radiusX;
-        const startY = Math.sin(angle) * radiusY;
-        const startRot = (Math.random() - 0.5) * 20;
-        const endRot = startRot + (Math.random() > 0.5 ? 120 : -120);
-        const size = (0.95 + Math.random() * 0.55).toFixed(2) + 'rem';
-        const delay = slotIndex * 110;
+        const startX = centerX - vw * 0.5 + Math.cos(angle) * radiusX;
+        const startY = centerY - vh * 0.5 + Math.sin(angle) * radiusY;
 
-        el.style.setProperty('--size', size);
+        const doorInnerW = doorRect ? doorRect.width * 0.45 : vw * 0.2;
+        const doorInnerH = doorRect ? doorRect.height * 0.28 : vh * 0.14;
+        const slotSide = totalInBatch > 1 ? (slotIndex / (totalInBatch - 1) - 0.5) * 0.7 : 0;
+        const targetOffsetX = (slotSide + (Math.random() - 0.5) * 0.35) * doorInnerW;
+        const targetOffsetY = (Math.random() - 0.35) * doorInnerH;
+
+        const targetX = centerX - vw * 0.5 + targetOffsetX;
+        const targetY = centerY - vh * 0.5 + targetOffsetY;
+
+        // 補回遺失的 size 與 delay
+        const size = (isMobile ? 1.08 : 1.18) + Math.random() * 0.28;
+        const delay = slotIndex * 260;
+
+        el.style.setProperty('--size', `${size.toFixed(2)}rem`);
         layer.appendChild(el);
 
-        const anim = el.animate([
+const anim = el.animate([
+          // 0. 外圍淡入
           {
             opacity: 0,
-            transform: `translate(-50%, -50%) translate3d(${startX}px, ${startY}px, 0) rotate(${startRot}deg) scale(1)`
+            offset: 0,
+            transform: `translate(-50%, -50%) translate3d(${startX}px, ${startY}px, 0) scale(0.96)`
           },
+          // 1. 飛到門內各自的落點
           {
-            opacity: 0.96,
-            offset: 0.25,
-            transform: `translate(-50%, -50%) translate3d(${startX * 0.82}px, ${startY * 0.82}px, 0) rotate(${startRot}deg) scale(1)`
+            opacity: 1,
+            offset: 0.42,
+            transform: `translate(-50%, -50%) translate3d(${targetX}px, ${targetY}px, 0) scale(1.02)`
           },
+          // 2. 在門內短暫停頓，給眼睛讀完
+          {
+            opacity: 1,
+            offset: 0.68,
+            transform: `translate(-50%, -50%) translate3d(${targetX}px, ${targetY}px, 0) scale(1)`
+          },
+          // 3. 柔和淡出（只微縮到 0.88，保留「被門收走」的感而不刺眼）
           {
             opacity: 0,
-            transform: `translate(-50%, -50%) translate3d(0px, 0px, 0) rotate(${endRot}deg) scale(0.08)`
+            offset: 1,
+            transform: `translate(-50%, -50%) translate3d(${targetX}px, ${targetY}px, 0) scale(0.88)`
           }
         ], {
           duration: flyDuration,
           delay,
-          easing: 'cubic-bezier(0.45, 0.05, 0.8, 0.35)',
+          easing: 'cubic-bezier(0.22, 0.85, 0.36, 1)',
           fill: 'forwards'
         });
 
@@ -1194,7 +1228,7 @@
         }, b * batchGap);
       }
 
-      const cleanupAfter = totalBatches * batchGap + flyDuration + 300;
+      const cleanupAfter = totalBatches * batchGap + flyDuration + 350;
       setTimeout(() => {
         layer.innerHTML = '';
       }, cleanupAfter);
@@ -1325,7 +1359,7 @@
       suckWordsIntoDoor();
 
       // 依吸字總時長抓亮光與進書本時機
-      const totalSuckMs = 7500;
+      const totalSuckMs = 6600;
 
       setTimeout(() => {
         sceneDoor.classList.add('entering');
