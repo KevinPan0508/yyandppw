@@ -22,3 +22,19 @@ document.querySelectorAll('img[data-photo]').forEach(img => {
         img.alt = '照片暫時無法載入（可能已過期）';
     }, { once: true });
 });
+
+function applyWatermarks() {
+    if (typeof PHOTO_URLS === 'undefined') return;
+
+    document.querySelectorAll('[data-watermark]').forEach((el) => {
+        const key = el.dataset.watermark;
+        const url = PHOTO_URLS[key];
+        if (!url) return;
+
+        const target = el.querySelector('.watermark-layer') || el;
+        target.style.setProperty('--watermark-url', `url("${url}")`);
+    });
+}
+
+applyWatermarks();
+document.addEventListener('DOMContentLoaded', applyWatermarks);
